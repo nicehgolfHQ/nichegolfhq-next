@@ -18,6 +18,7 @@ export const NEXT_EDITIONS: Record<string, NextEdition> = {
   "midam/european-mens-mid-amateur": { startDate: "2027-06-03", endDate: "2027-06-05", course: "Golf de Chiberta" },
   "midam/usga-womens-mid-am": { startDate: "2027-09-11", endDate: "2027-09-16", course: "Country Club of Buffalo" },
   "midam/usga-mens-mid-am": { startDate: "2027-09-18", endDate: "2027-09-23", course: "Jupiter Hills Club (Hills and Village Courses)" },
+  "midam/canadian-mens-mid-amateur": { startDate: "2027-08-24", endDate: "2027-08-27", course: "Belvedere Golf Club" },
   "midam/snedeker-memorial": { startDate: "2027-03-11", endDate: "2027-03-14", course: "The Lakewood Club (Dogwood Course)" },
   "midam/the-stocker-cup": { startDate: "2027-10-20", endDate: "2027-10-23", course: "Preserve Golf Club" },
   "junior/nelly-invitational": { startDate: "2027-01-08", endDate: "2027-01-11", course: "The Concession Golf Club" },
