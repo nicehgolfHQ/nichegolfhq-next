@@ -1572,7 +1572,7 @@ export const SENIOR_MAJOR_EVENTS_2026: SeniorMajorEvent[] = [
     month: "December 2026",
     startDate: "2026-12-09",
     endDate: "2026-12-11",
-    course: "TPC Eagle Trace",
+    course: "Eagle Trace Golf Club",
     location: "Coral Springs, FL",
     format: "54-hole stroke play",
     tournamentWebsite: "https://www.dixieamateur.com/",
