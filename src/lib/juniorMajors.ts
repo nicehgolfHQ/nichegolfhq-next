@@ -943,7 +943,7 @@ export const JUNIOR_MAJOR_EVENTS_2026: JuniorMajorEvent[] = [
   {
     slug: "rolex-tournament-of-champions",
     name: "Rolex Tournament of Champions",
-    liveStatus: "live",
+    liveStatus: "completed",
     month: "November 2026",
     startDate: "2026-11-21",
     endDate: "2026-11-25",
