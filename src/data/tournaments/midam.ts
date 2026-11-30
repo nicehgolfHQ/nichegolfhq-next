@@ -2918,13 +2918,13 @@ export const MIDAM_TOURNAMENTS: Tournament[] = [
     news: [
       {
         slug: "2026-east-vs-west-matches-final-recap",
-        title: "West Wins East vs West Matches, 25.5 to 19.5, at Maridoe",
+        title: "West Wins East vs West Matches, 25 to 20, at Maridoe",
         date: "2026-11-08",
         author: "midamgolfHQ Staff",
         summary:
-          "The West won the East vs West Matches at Maridoe Golf Club, finishing 25.5 to 19.5 after a 10.5 to 7.5 singles victory.",
+          "The West won the East vs West Matches at Maridoe Golf Club, finishing 25 to 20 after a 10 to 8 singles victory.",
         content: [
-          "The West won the East vs West Matches at Maridoe Golf Club in Carrollton, Texas, taking Sunday’s singles session 10.5 to 7.5 to finish with a 25.5 to 19.5 victory. The West entered the final day leading 15 to 12 after winning Saturday’s second foursomes session 6.5 to 2.5. Full results and tournament coverage can be found on the [East vs West Matches tournament hub](https://www.nichegolfhq.com/midamgolfhq/east-vs-west-matches).",
+          "The West won the East vs West Matches at Maridoe Golf Club in Carrollton, Texas, taking Sunday’s singles session 10 to 8 to finish with a 25 to 20 victory. The West entered the final day leading 15 to 12 after winning Saturday’s second foursomes session 6.5 to 2.5. Full results and tournament coverage can be found on the [East vs West Matches tournament hub](https://www.nichegolfhq.com/midamgolfhq/east-vs-west-matches).",
           "Bobby Massa delivered the largest margin in the mid-amateur singles, defeating Scott Harvey 7 and 6. Josh Persons added a 6 and 5 victory over Stephen Behr, while Stewart Hagestad beat Brett Patterson 2 and 1. Parker Edens and Nate Smith earned 1 up wins over Matt Vogt and Jonathan Bale, respectively. Nate Gahman and Drew Kittleson halved their match.",
           "Evan Beck led the East’s mid-amateur winners with a 6 and 5 victory over Mikel Martinson. Will Davenport defeated Drew Stoltz 4 and 3, Christian Brand beat Jordan Russell 3 and 2, and Andrew Price beat Chris Wheeler by the same margin. Christian Cavaliere edged Zach Foushee 1 up, while Andrew Bailey defeated Brad Nurski 1 up. midamgolfHQ will be back next week with coverage from the Ewing Cup.",
           "The East vs West Matches brings mid-amateur and senior players together in a team setting, with four-ball, foursomes and singles giving individual competitors a shared goal. Thank you to Active Season Golf for partnering with midamgolfHQ to provide coverage on Instagram.",
@@ -2975,7 +2975,7 @@ export const MIDAM_TOURNAMENTS: Tournament[] = [
         ],
       },
     ],
-    pastResults: [{ year: 2026, champion: "West (25.5 to 19.5)" }],
+    pastResults: [{ year: 2026, champion: "West (25 to 20)" }],
   },
 
   {

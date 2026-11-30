@@ -261,7 +261,7 @@ const eastHtml = renderHub(
 if (eastHtml.includes(">Mike Sposa</li>") || eastHtml.includes(">Doug Hanzel</li>")) throw new Error("A senior was rendered in the mid-am field");
 if (!eastHtml.includes(">Scott Harvey</li>") || !eastHtml.includes(">Andrew Bailey</li>")) throw new Error("Mid-am singles were not rendered as separate players");
 if (!eastHtml.includes("Mike Sposa and Todd White def. Bryan Hoops and Trae Cassell, 5 and 3")) throw new Error("Friday four-ball result was dropped");
-if (!eastHtml.includes("Final, all divisions") || !eastHtml.includes("19.50") || !eastHtml.includes("25.50") || !eastHtml.includes("Sunday singles, all divisions") || !eastHtml.includes("7.50")) {
+if (!eastHtml.includes("Final, all divisions") || !eastHtml.includes("20.00") || !eastHtml.includes("25.00") || !eastHtml.includes("Sunday singles, all divisions") || !eastHtml.includes("8.00")) {
   throw new Error("East vs West final was not shown as the all-division total");
 }
 if (!eastHtml.includes("Sunday singles, mid-amateur") || !eastHtml.includes("Bobby Massa def. Scott Harvey, 7 and 6") || eastHtml.includes("Mike McCoy def.")) {
@@ -1203,7 +1203,7 @@ const eastWest = resultSnapshot("east-west-cup-matches");
 if (!eastWest || eastWest.kind !== "match" || eastWest.complete || eastWest.matches.length !== 11) {
   throw new Error("East vs West senior final changed");
 }
-if (eastWest.kind === "match" && eastWest.matches.slice(0, 5).map((match) => match.result).join("|") !== "East 5.00, West 4.00|East 4.50, West 4.50|East 2.50, West 6.50|East 7.50, West 10.50|East 19.50, West 25.50") {
+if (eastWest.kind === "match" && eastWest.matches.slice(0, 5).map((match) => match.result).join("|") !== "East 5.00, West 4.00|East 4.50, West 4.50|East 2.50, West 6.50|East 8.00, West 10.00|East 20.00, West 25.00") {
   throw new Error("East vs West senior session scores changed");
 }
 if (eastWest.kind === "match" && eastWest.matches.filter((match) => match.flight === "Senior singles").length !== 6) {
@@ -1228,12 +1228,12 @@ if (midamEastWest?.liveStatus !== "completed" || midamEastWest.golfGeniusUrlLabe
 }
 const finalRecap = midamEastWest.news?.find((article) => article.slug === "2026-east-vs-west-matches-final-recap");
 const approvedRecap = [
-  "The West won the East vs West Matches at Maridoe Golf Club in Carrollton, Texas, taking Sunday\u2019s singles session 10.5 to 7.5 to finish with a 25.5 to 19.5 victory. The West entered the final day leading 15 to 12 after winning Saturday\u2019s second foursomes session 6.5 to 2.5. Full results and tournament coverage can be found on the [East vs West Matches tournament hub](https://www.nichegolfhq.com/midamgolfhq/east-vs-west-matches).",
+  "The West won the East vs West Matches at Maridoe Golf Club in Carrollton, Texas, taking Sunday\u2019s singles session 10 to 8 to finish with a 25 to 20 victory. The West entered the final day leading 15 to 12 after winning Saturday\u2019s second foursomes session 6.5 to 2.5. Full results and tournament coverage can be found on the [East vs West Matches tournament hub](https://www.nichegolfhq.com/midamgolfhq/east-vs-west-matches).",
   "Bobby Massa delivered the largest margin in the mid-amateur singles, defeating Scott Harvey 7 and 6. Josh Persons added a 6 and 5 victory over Stephen Behr, while Stewart Hagestad beat Brett Patterson 2 and 1. Parker Edens and Nate Smith earned 1 up wins over Matt Vogt and Jonathan Bale, respectively. Nate Gahman and Drew Kittleson halved their match.",
   "Evan Beck led the East\u2019s mid-amateur winners with a 6 and 5 victory over Mikel Martinson. Will Davenport defeated Drew Stoltz 4 and 3, Christian Brand beat Jordan Russell 3 and 2, and Andrew Price beat Chris Wheeler by the same margin. Christian Cavaliere edged Zach Foushee 1 up, while Andrew Bailey defeated Brad Nurski 1 up. midamgolfHQ will be back next week with coverage from the Ewing Cup.",
   "The East vs West Matches brings mid-amateur and senior players together in a team setting, with four-ball, foursomes and singles giving individual competitors a shared goal. Thank you to Active Season Golf for partnering with midamgolfHQ to provide coverage on Instagram.",
 ];
-if (finalRecap?.title !== "West Wins East vs West Matches, 25.5 to 19.5, at Maridoe" || finalRecap.date !== "2026-11-08" || finalRecap.author !== "midamgolfHQ Staff" || finalRecap.summary !== "The West won the East vs West Matches at Maridoe Golf Club, finishing 25.5 to 19.5 after a 10.5 to 7.5 singles victory." || finalRecap.content.join("\n") !== approvedRecap.join("\n")) {
+if (finalRecap?.title !== "West Wins East vs West Matches, 25 to 20, at Maridoe" || finalRecap.date !== "2026-11-08" || finalRecap.author !== "midamgolfHQ Staff" || finalRecap.summary !== "The West won the East vs West Matches at Maridoe Golf Club, finishing 25 to 20 after a 10 to 8 singles victory." || finalRecap.content.join("\n") !== approvedRecap.join("\n")) {
   throw new Error("The approved East vs West final recap was changed");
 }
 const eastNews = midamEastWest.news?.map((article) => article.slug) ?? [];
@@ -1311,17 +1311,17 @@ if (!nitHubHtml.includes("clamp(1.75rem,4.5vw+0.8rem,3.5rem)")) {
 }
 const eastWestHtml = renderHub(toTournament(eastWestEvent), "senior");
 const eastChampion = eastWestHtml.slice(eastWestHtml.indexOf("2026 champion"), eastWestHtml.indexOf("2026 champion") + 160);
-if (!eastChampion.includes("West (25.5 to 19.5)") || eastChampion.includes("10.5") || eastChampion.includes("7.50")) {
+if (!eastChampion.includes("West (25 to 20)") || eastChampion.includes("10.5") || eastChampion.includes("7.50")) {
   throw new Error("The senior East vs West champion box is not the overall total");
 }
 const midamEastHtml = renderHub(MIDAM_TOURNAMENTS.find((event) => event.slug === "east-vs-west-matches")!, "midam");
 const midamChampion = midamEastHtml.slice(midamEastHtml.indexOf("2026 champion"), midamEastHtml.indexOf("2026 champion") + 160);
-if (!midamChampion.includes("West (25.5 to 19.5)") || midamChampion.includes("10.5") || midamChampion.includes("7.50")) {
+if (!midamChampion.includes("West (25 to 20)") || midamChampion.includes("10.5") || midamChampion.includes("7.50")) {
   throw new Error("The mid-am East vs West champion box is not the overall total");
 }
 const teamsAt = eastWestHtml.indexOf(">Teams</h2>");
 const teamBlock = teamsAt < 0 ? "" : eastWestHtml.slice(teamsAt, teamsAt + 600);
-if (eastWestHtml.includes("Named players") || !teamBlock.includes(">East</li>") || !teamBlock.includes(">West</li>") || !eastWestHtml.includes("East 19.50, West 25.50") || !eastWestHtml.includes("East 7.50, West 10.50") || !eastWestHtml.includes("Mike McCoy def. Mike Sposa, 2 and 1") || eastWestHtml.includes("Scott Harvey")) {
+if (eastWestHtml.includes("Named players") || !teamBlock.includes(">East</li>") || !teamBlock.includes(">West</li>") || !eastWestHtml.includes("East 20.00, West 25.00") || !eastWestHtml.includes("East 8.00, West 10.00") || !eastWestHtml.includes("Mike McCoy def. Mike Sposa, 2 and 1") || eastWestHtml.includes("Scott Harvey")) {
   throw new Error("East vs West senior final mixed the mid-am singles into the team field");
 }
 const dixie = SENIOR_MAJOR_EVENTS_2026.find((event) => event.slug === "dixie-senior-amateur");
