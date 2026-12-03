@@ -534,9 +534,9 @@ export const SOURCE_ACCESS: SourceAccess[] = [
   {
     channel: "senior",
     slug: "society-of-seniors-ralph-bogart",
-    access: "not-yet-published",
-    completeness: "none",
-    note: "Scheduled November 30-December 2, 2026. The stored scoring URL is labeled 2025 Results. No 2026 champion was added.",
+    access: "public-page",
+    completeness: "selected",
+    note: "Official Golf Genius results at https://www.golfgenius.com/pages/5768903. 2026 Senior champion William Mallon, 8-under 208, won on the first playoff hole over Timothy Cobb at Abacoa Golf Club. Super Senior: James Pearson (5-under 211); Legend: Terry Tyson (2-under 214); Super Legend: Pete McDade (4-under 212). No full board was imported.",
   },
   {
     channel: "senior",

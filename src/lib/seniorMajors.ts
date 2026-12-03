@@ -1276,10 +1276,11 @@ export const SENIOR_MAJOR_EVENTS_2026: SeniorMajorEvent[] = [
   {
     slug: "society-of-seniors-ralph-bogart",
     name: "Society of Seniors: Ralph Bogart",
+    liveStatus: "completed",
     tournamentWebsite: "https://www.societyofseniors.com/",
     logo: "/brand/society-of-seniors.jpg",
-    golfGeniusUrl: "https://www.golfgenius.com/pages/5211625",
-    golfGeniusUrlLabel: "2025 Results",
+    golfGeniusUrl: "https://www.golfgenius.com/pages/5768903",
+    golfGeniusUrlLabel: "2026 Results",
     month: "November 2026",
     startDate: "2026-11-30",
     endDate: "2026-12-02",
@@ -1289,6 +1290,7 @@ export const SENIOR_MAJOR_EVENTS_2026: SeniorMajorEvent[] = [
     note: "Rotating venue; 2026 host: Abacoa Golf Club, Jupiter, FL. Recent hosts: Hammock Beach Resort, Palm Coast, FL (2025); Abacoa GC, Jupiter, FL (2024)",
     overview: "The SOS Ralph Bogart Tournament is named for Ralph Bogart, co-founder of the Society of Seniors in 1983. The 54-hole stroke-play event typically closes the fall portion of the SOS annual schedule, rotating among Florida\u2019s premier resort venues and crowning champions across four age divisions.",
     pastResults: [
+      { year: 2026, champion: "William Mallon", score: "8-under 208", runnerUp: "Timothy Cobb (first playoff hole)", venue: "Abacoa Golf Club" },
       { year: 2025, champion: "Rick Stimmel", venue: "The Conservatory at Hammock Beach" },
       { year: 2024, champion: "Gene Elliott", venue: "Abacoa Golf Club" },
       { year: 2023, champion: "Rick Stimmel", venue: "Innisbrook Resort (Copperhead Course)" },
