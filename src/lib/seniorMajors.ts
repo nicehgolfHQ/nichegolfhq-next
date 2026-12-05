@@ -1505,6 +1505,7 @@ export const SENIOR_MAJOR_EVENTS_2026: SeniorMajorEvent[] = [
   {
     slug: "golfweek-senior-tournament-of-champions",
     name: "Golfweek Senior Tournament of Champions",
+    liveStatus: "live",
     logo: "/brand/GwkSrNation_BADGE.svg",
     tournamentWebsite: "https://golfweekseniornation.com/",
     month: "December 2026",
