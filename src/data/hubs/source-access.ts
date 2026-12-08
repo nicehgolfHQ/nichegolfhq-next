@@ -541,9 +541,9 @@ export const SOURCE_ACCESS: SourceAccess[] = [
   {
     channel: "senior",
     slug: "golfweek-senior-tournament-of-champions",
-    access: "not-yet-published",
-    completeness: "none",
-    note: "Scheduled December 5-7, 2026. No 2026 champion is stored.",
+    access: "public-page",
+    completeness: "selected",
+    note: "Official Golf Genius results at https://www.golfgenius.com/pages/12910339901223867597. 2026 Senior Division champion Mike McCoy, 7-under 209 (68-70-71), won by three over Edward Fryatt (212); Jerry Gunthorpe was third (213). No full board was imported.",
   },
   {
     channel: "senior",

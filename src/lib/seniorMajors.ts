@@ -1505,15 +1505,20 @@ export const SENIOR_MAJOR_EVENTS_2026: SeniorMajorEvent[] = [
   {
     slug: "golfweek-senior-tournament-of-champions",
     name: "Golfweek Senior Tournament of Champions",
-    liveStatus: "live",
+    liveStatus: "completed",
     logo: "/brand/GwkSrNation_BADGE.svg",
     tournamentWebsite: "https://golfweekseniornation.com/",
+    golfGeniusUrl: "https://www.golfgenius.com/pages/12910339901223867597",
+    golfGeniusUrlLabel: "2026 Results",
     month: "December 2026",
     startDate: "2026-12-05",
     endDate: "2026-12-07",
     course: "PGA National Resort & Spa (Fazio Course)",
     location: "West Palm Beach, FL",
     howToPlay: [{ label: "Open signup — no application" }],
+    pastResults: [
+      { year: 2026, champion: "Mike McCoy", score: "7-under 209", runnerUp: "Edward Fryatt", venue: "PGA National Resort & Spa (Fazio Course)" },
+    ],
   },
   {
     slug: "golfweek-senior-desert-showdown",
