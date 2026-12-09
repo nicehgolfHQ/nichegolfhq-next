@@ -562,8 +562,8 @@ export const SOURCE_ACCESS: SourceAccess[] = [
   {
     channel: "senior",
     slug: "dixie-senior-amateur",
-    access: "not-yet-published",
+    access: "public-page",
     completeness: "none",
-    note: "Scheduled December 9-11, 2026. No 2026 champion is stored, and no 2025 winner was copied forward.",
+    note: "Official 2026 Senior/Mid-Master/Super Senior leaderboard, linked from dixieamateur.com Pairings & Results: https://www.golfgenius.com/pages/13280930451997877599. Event runs December 9-11, 2026. No 2026 champion is stored, and no 2025 winner was copied forward.",
   },
 ];
