@@ -1577,6 +1577,7 @@ export const SENIOR_MAJOR_EVENTS_2026: SeniorMajorEvent[] = [
   {
     slug: "dixie-senior-amateur",
     name: "Dixie Senior Amateur",
+    liveStatus: "live",
     month: "December 2026",
     startDate: "2026-12-09",
     endDate: "2026-12-11",
