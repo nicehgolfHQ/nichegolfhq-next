@@ -1577,7 +1577,7 @@ export const SENIOR_MAJOR_EVENTS_2026: SeniorMajorEvent[] = [
   {
     slug: "dixie-senior-amateur",
     name: "Dixie Senior Amateur",
-    liveStatus: "live",
+    liveStatus: "completed",
     month: "December 2026",
     startDate: "2026-12-09",
     endDate: "2026-12-11",
@@ -1586,11 +1586,12 @@ export const SENIOR_MAJOR_EVENTS_2026: SeniorMajorEvent[] = [
     format: "54-hole stroke play",
     tournamentWebsite: "https://www.dixieamateur.com/",
     golfGeniusUrl: "https://www.golfgenius.com/pages/13280930451997877599",
-    golfGeniusUrlLabel: "Live Scoring",
+    golfGeniusUrlLabel: "2026 Results",
     overview: "The Senior Division of the Dixie Amateur, which dates to 1924, was added in 1997 and is open to players 55 and older. It is played each December at Eagle Trace in Coral Springs, Florida, alongside the Mid-Master (40-54) and Super Senior divisions.",
     // Senior Division champions, from dixieamateur.com (Past Champions). 2024 corrected to
     // Chad Ibbotson per the official Golf Genius results; the site lists Mid-Master winner Haymes Snedeker.
     pastResults: [
+      { year: 2026, champion: "Edward Fryatt", score: "212", resultsUrl: "https://www.golfgenius.com/pages/13280930451997877599" },
       { year: 2025, champion: "Chad Branton", score: "209", resultsUrl: "https://www.golfgenius.com/pages/12176007519193294169" },
       { year: 2024, champion: "Chad Ibbotson", score: "215", resultsUrl: "https://www.golfgenius.com/pages/11158647664931792035" },
       { year: 2023, champion: "Rick Stimmel", score: "214", resultsUrl: "https://www.golfgenius.com/pages/10111594955144193319" },

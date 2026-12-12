@@ -563,7 +563,7 @@ export const SOURCE_ACCESS: SourceAccess[] = [
     channel: "senior",
     slug: "dixie-senior-amateur",
     access: "public-page",
-    completeness: "none",
-    note: "Official 2026 Senior/Mid-Master/Super Senior leaderboard, linked from dixieamateur.com Pairings & Results: https://www.golfgenius.com/pages/13280930451997877599. Event runs December 9-11, 2026. No 2026 champion is stored, and no 2025 winner was copied forward.",
+    completeness: "selected",
+    note: "Official 2026 Senior/Mid-Master/Super Senior leaderboard, linked from dixieamateur.com Pairings & Results: https://www.golfgenius.com/pages/13280930451997877599. Event ran December 9-11, 2026. 2026 Senior Division champion Edward Fryatt, 4-under 212 (70-71-71), listed first ahead of Kevin VandenBerg, also 212; Chad Ibbotson was third at 214. No full board was imported.",
   },
 ];
