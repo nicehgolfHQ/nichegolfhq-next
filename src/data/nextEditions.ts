@@ -23,6 +23,7 @@ export const NEXT_EDITIONS: Record<string, NextEdition> = {
   "midam/cb-macdonald-invitational-tournament": { startDate: "2027-06-18", endDate: "2027-06-20" },
   "midam/snedeker-memorial": { startDate: "2027-03-11", endDate: "2027-03-14", course: "The Lakewood Club (Dogwood Course)" },
   "midam/the-stocker-cup": { startDate: "2027-10-20", endDate: "2027-10-23", course: "Preserve Golf Club" },
+  "midam/carlton-woods-invitational": { startDate: "2027-10-25", endDate: "2027-10-27" },
   "junior/nelly-invitational": { startDate: "2027-01-08", endDate: "2027-01-11", course: "The Concession Golf Club" },
   "junior/ajga-simplify-boys-championship": { startDate: "2027-02-12", endDate: "2027-02-15", course: "The Club at Carlton Woods (Fazio Championship Course)" },
   "junior/fortinet-stanford-invitational": { startDate: "2027-02-12", endDate: "2027-02-15", course: "Stanford Golf Course" },
@@ -59,4 +60,5 @@ export const NEXT_EDITIONS: Record<string, NextEdition> = {
   "senior/us-senior-womens-amateur": { startDate: "2027-09-25", endDate: "2027-09-30", course: "Columbia Country Club" },
   "senior/california-senior-amateur": { startDate: "2027-11-15", endDate: "2027-11-17", course: "Virginia CC" },
   "senior/north-south-senior-mens-amateur": { startDate: "2027-08-16", endDate: "2027-08-18", course: "Pinehurst Resort (Nos. 4, 5 & 8)" },
+  "senior/carlton-woods-senior-invitational": { startDate: "2027-10-25", endDate: "2027-10-27" },
 };
