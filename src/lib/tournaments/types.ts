@@ -52,6 +52,8 @@ export interface Tournament {
   channel: TournamentChannel;
   // Optional note for schedule/index display (e.g., rescheduled)
   note?: string;
+  // Keep the hub reachable but leave the event off the channel schedule list.
+  hideFromSchedule?: boolean;
   // Manual flag controlling the active-tournament widget on home pages.
   // "live"      = event in progress, render widget
   // "completed" = event finished

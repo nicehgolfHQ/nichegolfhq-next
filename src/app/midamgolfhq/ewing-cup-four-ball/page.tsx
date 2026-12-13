@@ -45,7 +45,7 @@ export default function EwingCupHubPage() {
   const pageUrl = `${baseUrl}/midamgolfhq/${tournament.slug}`;
 
   const relatedEvents = listMidAmTournaments()
-    .filter((item) => item.slug !== tournament.slug)
+    .filter((item) => item.slug !== tournament.slug && !item.hideFromSchedule)
     .map((item) => ({
       slug: item.slug,
       name: item.name,

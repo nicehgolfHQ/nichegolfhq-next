@@ -169,7 +169,7 @@ export default async function MidAmTournamentPage({
   });
 
   const relatedEvents = listMidAmTournaments()
-    .filter((t) => t.slug !== tournament.slug)
+    .filter((t) => t.slug !== tournament.slug && !t.hideFromSchedule)
     .map((t) => ({
       slug: t.slug,
       name: t.name,

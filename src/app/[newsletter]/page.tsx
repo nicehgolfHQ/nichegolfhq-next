@@ -115,7 +115,7 @@ export default async function NewsletterPage({
   /* ---------- Schedule data (inline dropdown) ---------- */
   const tournaments: ScheduleItem[] =
     feed.slug === "midamgolfhq"
-      ? listMidAmTournaments().map((t) => ({
+      ? listMidAmTournaments().filter((t) => !t.hideFromSchedule).map((t) => ({
           slug: t.slug,
           name: t.name,
           channel: "midam" as const,
@@ -165,7 +165,8 @@ export default async function NewsletterPage({
     tournamentsByMonth[Number(month)].sort((a, b) => {
       if (!a.startDate) return b.startDate ? 1 : 0;
       if (!b.startDate) return -1;
-      return a.startDate.localeCompare(b.startDate);
+      // Order by month and day so a 2027-dated event sits with its calendar month.
+      return a.startDate.slice(5).localeCompare(b.startDate.slice(5)) || a.startDate.localeCompare(b.startDate);
     });
   }
   const scheduleMonths = Object.keys(tournamentsByMonth)
