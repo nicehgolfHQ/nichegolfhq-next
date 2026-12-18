@@ -1,6 +1,8 @@
+import { promote2027 } from "@/lib/promote2027";
 import type { DivisionWinner, HowToPlayEntry, NewsArticle } from "@/lib/tournaments/types";
 
 export type SeniorMajorEvent = {
+  hideFromSchedule?: boolean;
   slug: string;
   name: string;
   month: string; // e.g. "February 2026" or "Aug/Sep 2026"
@@ -21,6 +23,7 @@ export type SeniorMajorEvent = {
   howToPlay?: HowToPlayEntry[];
   // Venue
   course?: string;
+  venueStatus?: "unconfirmed";
   location?: string;
   coursePar?: number;
   courseYardage?: number;
@@ -37,7 +40,7 @@ export type SeniorMajorEvent = {
   news?: NewsArticle[];
 };
 
-export const SENIOR_MAJOR_EVENTS_2026: SeniorMajorEvent[] = [
+const SENIOR_MAJOR_EVENTS_2026_STORED: SeniorMajorEvent[] = [
   {
     slug: "society-of-seniors-spring-classic",
     name: "Society of Seniors: Spring Classic",
@@ -402,6 +405,7 @@ export const SENIOR_MAJOR_EVENTS_2026: SeniorMajorEvent[] = [
   },
   {
     slug: "john-t-lupton-memorial-senior-division",
+    hideFromSchedule: true,
     name: "John T. Lupton Memorial (Senior Division)",
     logo: "/brand/Lupton.jpeg",
     month: "May 2026",
@@ -1686,6 +1690,7 @@ export const SENIOR_MAJOR_EVENTS_2026: SeniorMajorEvent[] = [
     howToPlay: [{ label: "Exempt categories + open qualifiers", href: "https://www.societyofseniors.com/" }],
   },
 ];
+export const SENIOR_MAJOR_EVENTS_2026: SeniorMajorEvent[] = SENIOR_MAJOR_EVENTS_2026_STORED.map((event) => promote2027("senior", event));
 
 export function getSeniorMajorBySlug(slug: string): SeniorMajorEvent | null {
   return SENIOR_MAJOR_EVENTS_2026.find((e) => e.slug === slug) ?? null;
@@ -1722,23 +1727,30 @@ export function listSeniorMajorSlugs(): string[] {
   return SENIOR_MAJOR_EVENTS_2026.map((e) => e.slug);
 }
 
+const MONTH_INDEX: Record<string, number> = {
+  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+  july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+};
+
+/** Chronological key for labels like "March 2026", "March/April 2026", "January 2027". */
+function monthOrderKey(label: string): number {
+  const year = Number(label.match(/\d{4}/)?.[0] ?? 2026);
+  const first = label.split(/[\/\s]/)[0].toLowerCase();
+  return year * 100 + (MONTH_INDEX[first] ?? 99);
+}
+
 export function listSeniorMajorsByMonth(): Array<{
   month: string;
   monthKey: string;
   events: SeniorMajorEvent[];
 }> {
-  const order = [
-    "January 2026", "February 2026", "March 2026", "March/April 2026",
-    "April 2026", "May 2026", "June 2026", "July 2026",
-    "August 2026", "August/September 2026", "September 2026",
-    "October 2026", "November 2026", "December 2026",
-  ];
   const groups = new Map<string, SeniorMajorEvent[]>();
-  for (const e of SENIOR_MAJOR_EVENTS_2026) {
+  for (const e of SENIOR_MAJOR_EVENTS_2026.filter((event) => !event.hideFromSchedule)) {
     const arr = groups.get(e.month) || [];
     arr.push(e);
     groups.set(e.month, arr);
   }
+  const order = [...groups.keys()].sort((a, b) => monthOrderKey(a) - monthOrderKey(b));
   const out: Array<{ month: string; monthKey: string; events: SeniorMajorEvent[] }> = [];
   for (const m of order) {
     const events = groups.get(m);

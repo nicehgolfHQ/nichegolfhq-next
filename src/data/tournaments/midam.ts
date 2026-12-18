@@ -1,9 +1,10 @@
 import type { Tournament, HowToPlayEntry } from "@/lib/tournaments/types";
+import { promote2027 } from "@/lib/promote2027";
 
 // Mid-Am schedule dataset (as provided by Jonathan)
 // Note: Do not invent missing data. Fill in course/location/details only when confirmed.
 
-export const MIDAM_TOURNAMENTS: Tournament[] = [
+const MIDAM_TOURNAMENTS_STORED: Tournament[] = [
   {
     slug: "gasparilla-invitational",
     name: "Gasparilla Invitational",
@@ -1202,6 +1203,7 @@ export const MIDAM_TOURNAMENTS: Tournament[] = [
 
   {
     slug: "sanger-invitational",
+    hideFromSchedule: true,
     name: "The Sanger Invitational (Every 3rd Year)",
     channel: "midam",
     month: 6,
@@ -3199,3 +3201,4 @@ export const MIDAM_TOURNAMENTS: Tournament[] = [
     ],
   },
 ];
+export const MIDAM_TOURNAMENTS: Tournament[] = MIDAM_TOURNAMENTS_STORED.map((event) => promote2027("midam", event));

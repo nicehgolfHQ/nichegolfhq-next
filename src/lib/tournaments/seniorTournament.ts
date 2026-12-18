@@ -9,7 +9,7 @@ export function seniorVenueUnconfirmed(note?: string): boolean {
 export function toTournament(
   event: NonNullable<ReturnType<typeof getSeniorMajorBySlug>>
 ): Tournament {
-  const venueUnconfirmed = seniorVenueUnconfirmed(event.note);
+  const venueUnconfirmed = (seniorVenueUnconfirmed(event.note) || event.venueStatus === "unconfirmed");
   return {
     slug: event.slug,
     name: event.name,

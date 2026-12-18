@@ -1,4 +1,5 @@
 import type { HowToPlayEntry, NewsArticle } from "@/lib/tournaments/types";
+import { promote2027 } from "@/lib/promote2027";
 
 export type JuniorMajorEvent = {
   slug: string;
@@ -24,6 +25,7 @@ export type JuniorMajorEvent = {
   // Venue
   course?: string;
   location?: string;
+  venueStatus?: "unconfirmed";
   coursePar?: number;
   courseYardage?: number;
   courseDesigner?: string;
@@ -39,7 +41,7 @@ export type JuniorMajorEvent = {
   news?: NewsArticle[];
 };
 
-export const JUNIOR_MAJOR_EVENTS_2026: JuniorMajorEvent[] = [
+const JUNIOR_MAJOR_EVENTS_2026_STORED: JuniorMajorEvent[] = [
   {
     slug: "junior-orange-bowl",
     name: "Junior Orange Bowl",
@@ -995,6 +997,7 @@ export const JUNIOR_MAJOR_EVENTS_2026: JuniorMajorEvent[] = [
     ],
   },
 ];
+export const JUNIOR_MAJOR_EVENTS_2026: JuniorMajorEvent[] = JUNIOR_MAJOR_EVENTS_2026_STORED.map((event) => promote2027("junior", event));
 
 export function getJuniorMajorBySlug(slug: string): JuniorMajorEvent | null {
   return JUNIOR_MAJOR_EVENTS_2026.find((e) => e.slug === slug) ?? null;
@@ -1004,22 +1007,30 @@ export function listJuniorMajorSlugs(): string[] {
   return JUNIOR_MAJOR_EVENTS_2026.map((e) => e.slug);
 }
 
+const MONTH_INDEX: Record<string, number> = {
+  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+  july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+};
+
+/** Chronological key for labels like "March 2026", "March/April 2026", "January 2027". */
+function monthOrderKey(label: string): number {
+  const year = Number(label.match(/\d{4}/)?.[0] ?? 2026);
+  const first = label.split(/[\/\s]/)[0].toLowerCase();
+  return year * 100 + (MONTH_INDEX[first] ?? 99);
+}
+
 export function listJuniorMajorsByMonth(): Array<{
   month: string;
   monthKey: string;
   events: JuniorMajorEvent[];
 }> {
-  const order = [
-    "January 2026", "February 2026", "March 2026", "April 2026",
-    "May 2026", "June 2026", "July 2026", "August 2026",
-    "September 2026", "October 2026", "November 2026", "December 2026",
-  ];
   const groups = new Map<string, JuniorMajorEvent[]>();
   for (const e of JUNIOR_MAJOR_EVENTS_2026) {
     const arr = groups.get(e.month) || [];
     arr.push(e);
     groups.set(e.month, arr);
   }
+  const order = [...groups.keys()].sort((a, b) => monthOrderKey(a) - monthOrderKey(b));
   const out: Array<{ month: string; monthKey: string; events: JuniorMajorEvent[] }> = [];
   for (const m of order) {
     const events = groups.get(m);

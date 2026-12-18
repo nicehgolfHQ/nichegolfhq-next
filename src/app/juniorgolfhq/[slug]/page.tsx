@@ -74,6 +74,7 @@ function toTournament(
       event.month,
     startDate: event.startDate,
     endDate: event.endDate,
+    venueStatus: event.venueStatus,
     course: event.course,
     location: event.location,
     coursePar: event.coursePar,
@@ -172,8 +173,10 @@ function hubSeo(event: JuniorEvent) {
   const decided = Boolean(final && latest && year && latest.year === year);
   const edition = year ? `${year} ` : "";
 
+  // The hub now shows the 2027 dates, but the results on it are the 2026 edition.
+  const resultsEdition = final && latest && year && latest.year !== year ? `${latest.year} ` : edition;
   const title = final
-    ? `${event.name} ${edition}Results | juniorgolfHQ`
+    ? `${event.name} ${resultsEdition}Results | juniorgolfHQ`
     : `${event.name}${year ? ` ${year}` : ""}: Live Scoring & Dates | juniorgolfHQ`;
 
   let description: string;

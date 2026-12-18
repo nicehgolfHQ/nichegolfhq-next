@@ -13,7 +13,6 @@ import { LatestNewsSection } from "@/components/tournaments/LatestNews";
 import { JUNIOR_MAJOR_EVENTS_2026 , listLiveJuniorTournaments} from "@/lib/juniorMajors";
 import { SENIOR_MAJOR_EVENTS_2026 , listLiveSeniorTournaments} from "@/lib/seniorMajors";
 import { resolveDatesLabel } from "@/lib/tournaments/dates";
-import { nextEditionLine, type NextEditionChannel } from "@/lib/nextEdition";
 import type { Metadata } from "next";
 import type { Tournament } from "@/lib/tournaments/types";
 
@@ -65,6 +64,7 @@ type ScheduleItem = {
   endDate?: string;
   course?: string;
   location?: string;
+  venueStatus?: "unconfirmed";
   format?: string;
   note?: string;
   channel?: string;
@@ -105,11 +105,11 @@ export default async function NewsletterPage({
 
   const scheduleLabel =
     feed.slug === "midamgolfhq"
-      ? "2026 Mid-Am Major Schedule"
+      ? "2027 Mid-Am Major Schedule"
       : feed.slug === "juniorgolfhq"
-        ? "2026 Junior Major Schedule"
+        ? "2027 Junior Major Schedule"
         : feed.slug === "seniorgolfhq"
-          ? "2026 Senior Major Schedule"
+          ? "2027 Senior Major Schedule"
           : null;
 
   /* ---------- Schedule data (inline dropdown) ---------- */
@@ -124,6 +124,7 @@ export default async function NewsletterPage({
           startDate: t.startDate,
           endDate: t.endDate,
           course: t.course,
+          venueStatus: t.venueStatus,
           location: t.location,
           format: t.format,
           note: t.note,
@@ -138,10 +139,11 @@ export default async function NewsletterPage({
             startDate: e.startDate,
             endDate: e.endDate,
             course: e.course,
+            venueStatus: e.venueStatus,
             location: e.location,
           }))
         : feed.slug === "seniorgolfhq"
-          ? SENIOR_MAJOR_EVENTS_2026.map((e) => ({
+          ? SENIOR_MAJOR_EVENTS_2026.filter((e) => !e.hideFromSchedule).map((e) => ({
               slug: e.slug,
               name: e.name,
               channel: "senior" as const,
@@ -150,6 +152,7 @@ export default async function NewsletterPage({
               startDate: e.startDate,
               endDate: e.endDate,
               course: e.course,
+            venueStatus: e.venueStatus,
               location: e.location,
               format: e.format,
             }))
@@ -268,7 +271,6 @@ export default async function NewsletterPage({
                         <div className="space-y-2">
                           {tournamentsByMonth[month]!.map((t) => {
                             const datesLabel = resolveDatesLabel(t.startDate, t.endDate, t.dates2026);
-                            const nextLine = t.channel ? nextEditionLine(t.channel as NextEditionChannel, t.slug, t.startDate) : null;
                             return (
                               <Link
                                 key={t.slug}
@@ -282,12 +284,13 @@ export default async function NewsletterPage({
                                   {datesLabel ? (
                                     <div className="mt-0.5 text-xs font-semibold text-white/70">{datesLabel}</div>
                                   ) : null}
-                                  {(t.course || t.location) ? (
+                                  {t.venueStatus === "unconfirmed" ? (
+                                    <div className="mt-0.5 text-xs text-white/40">Venue unconfirmed</div>
+                                  ) : (t.course || t.location) ? (
                                     <div className="mt-0.5 text-xs text-white/40">
                                       {[t.course, t.location].filter(Boolean).join(" \u2022 ")}
                                     </div>
                                   ) : null}
-                                  {nextLine ? <div className="mt-0.5 text-xs text-white/50">{nextLine}</div> : null}
                                 </div>
                                 <div className="shrink-0 text-sm text-white/30 transition group-hover/evt:translate-x-0.5 group-hover/evt:text-white/60" aria-hidden>
                                   &rarr;
