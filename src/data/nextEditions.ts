@@ -63,4 +63,10 @@ export const NEXT_EDITIONS: Record<string, NextEdition> = {
   "senior/north-south-senior-mens-amateur": { startDate: "2027-08-16", endDate: "2027-08-18", course: "Pinehurst Resort (Nos. 4, 5 & 8)" },
   "senior/carlton-woods-senior-invitational": { startDate: "2027-10-25", endDate: "2027-10-27" },
   "senior/valentine-invitational": { startDate: "2027-08-20", endDate: "2027-08-22", course: "Hermitage Country Club" },
+  "senior/society-of-seniors-dale-morey": { startDate: "2027-09-27", endDate: "2027-09-30", course: "The Club at Quail Ridge (North Course)" },
+  "senior/society-of-seniors-ralph-bogart": { startDate: "2027-12-05", endDate: "2027-12-08", course: "Hammock Beach Resort & Spa (Conservatory Course)" },
+  "senior/sunnehanna-senior-amateur": { startDate: "2027-08-15", endDate: "2027-08-18", course: "Sunnehanna Country Club" },
+  "senior/golfweek-senior-amateur-championship": { startDate: "2027-04-05", endDate: "2027-04-07", course: "Desert Willow Golf Resort (The Firecliff Course)" },
+  "senior/golfweek-senior-national-championship": { startDate: "2027-06-13", endDate: "2027-06-16", course: "Bermuda Run Golf & Country Club" },
+  "senior/international-senior-individual-championship": { startDate: "2027-10-06", endDate: "2027-10-09", course: "Cartersville Country Club" },
 };

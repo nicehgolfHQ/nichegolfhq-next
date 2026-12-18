@@ -34,6 +34,9 @@ const VENUES_2027: Record<string, Venue> = {
   "senior/usga-mens-senior-amateur": { course: "Seattle Golf Club", location: "Seattle, WA" },
   "senior/us-senior-womens-amateur": { course: "Columbia Country Club", location: "Chevy Chase, MD" },
   "senior/california-senior-amateur": { course: "Virginia CC", location: "" },
+  "senior/society-of-seniors-dale-morey": { course: "The Club at Quail Ridge (North Course)", location: "Boynton Beach, FL" },
+  "senior/society-of-seniors-ralph-bogart": { course: "Hammock Beach Resort & Spa (Conservatory Course)", location: "Palm Coast, FL" },
+  "senior/golfweek-senior-national-championship": { course: "Bermuda Run Golf & Country Club", location: "Bermuda Run, NC" },
 };
 
 const COURSE_DETAIL_KEYS = [
