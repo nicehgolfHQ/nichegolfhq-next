@@ -978,7 +978,8 @@ const JUNIOR_MAJOR_EVENTS_2026_STORED: JuniorMajorEvent[] = [
     startDate: "2026-12-19",
     endDate: "2026-12-21",
     dates2026: "Dec 19–21, 2026",
-    liveStatus: "live",
+    liveStatus: "completed",
+    winners2026: { boys: "Asher Nelson" },
     officialUrl: "https://jonescupinvitational.com/",
     golfGeniusUrl: "https://www.golfgenius.com/pages/12854474656651957782",
     course: "Sea Island Golf Club \u2013 Seaside Course",
@@ -990,6 +991,7 @@ const JUNIOR_MAJOR_EVENTS_2026_STORED: JuniorMajorEvent[] = [
     eligibility: "Boys only, ages 15\u201318; invitation only at the discretion of the Jones Cup Committee based on sustained excellence in junior and amateur golf; selections informed by USGA events, AJGA invitationals, Junior PGA results, and rankings",
     overview: "The Jones Cup Junior Invitational is one of the most prestigious boys-only junior invitationals in the American Southeast, held December 19\u201321 at Sea Island Resort\u2019s world-class Seaside Course in coastal Georgia. Named in the spirit of golf legend Bobby Jones, the event draws the nation\u2019s elite junior boys to a links-style oceanside course. The tournament is strictly invite-only and historically serves as a preview of the nation\u2019s top incoming college recruits.",
     pastResults: [
+      { year: 2026, champion: "Asher Nelson", score: "-1 (68-75-66)" },
       { year: 2025, champion: "Ayden Fynaut", score: "-10 (won by 4 shots)" },
       { year: 2024, champion: "JD Culbreth", score: "-8 (66-67-69)" },
       { year: 2023, champion: "Tyler Watts", score: "36-hole total (event shortened by weather)" },

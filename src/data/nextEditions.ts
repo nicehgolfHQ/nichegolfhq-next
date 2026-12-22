@@ -47,7 +47,7 @@ export const NEXT_EDITIONS: Record<string, NextEdition> = {
   "junior/annika-invitational": { startDate: "2027-10-07", endDate: "2027-10-10", course: "The Golf Club of Georgia (Lakeside)" },
   "junior/ajga-ping-invitational": { startDate: "2027-10-08", endDate: "2027-10-11" },
   "junior/rolex-tournament-of-champions": { startDate: "2027-11-20", endDate: "2027-11-24", course: "TPC San Antonio (Canyons Course)" },
-  "junior/junior-jones-cup": { startDate: "2027-12-17", endDate: "2027-12-20", course: "Sea Island Golf Club (Seaside Course)", pending2026: true },
+  "junior/junior-jones-cup": { startDate: "2027-12-17", endDate: "2027-12-20", course: "Sea Island Golf Club (Seaside Course)" },
   "junior/junior-orange-bowl": { startDate: "2027-01-03", endDate: "2027-01-06", course: "Biltmore Golf Course" },
   "senior/society-of-seniors-spring-classic": { startDate: "2027-02-07", endDate: "2027-02-10", course: "Aileron Golf Club" },
   "senior/gasparilla-invitational-senior-division": { startDate: "2027-02-18", endDate: "2027-02-20", course: "Palma Ceia Golf & Country Club" },
