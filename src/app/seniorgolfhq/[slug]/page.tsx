@@ -61,7 +61,8 @@ export async function generateMetadata({
   const subtitle = [
     seniorVenueUnconfirmed(event.note) ? "Venue unconfirmed" : event.course,
     seniorVenueUnconfirmed(event.note) ? null : event.location,
-    event.month,
+    // A rescheduled edition has no dates; show its status instead of the stored month.
+    /reschedul/i.test(event.dates2026 ?? "") ? event.dates2026 : event.month,
   ]
     .filter(Boolean)
     .join(" \u2022 ");

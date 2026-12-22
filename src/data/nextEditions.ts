@@ -13,7 +13,6 @@ export type NextEdition = {
 };
 
 export const NEXT_EDITIONS: Record<string, NextEdition> = {
-  "midam/gasparilla-invitational": { startDate: "2027-02-18", endDate: "2027-02-20", course: "Palma Ceia Golf & Country Club" },
   "midam/champions-cup-four-ball": { startDate: "2027-04-14", endDate: "2027-04-17", course: "Champions Golf Club (Jackrabbit Course)" },
   "midam/european-mens-mid-amateur": { startDate: "2027-06-03", endDate: "2027-06-05", course: "Golf de Chiberta" },
   "midam/usga-womens-mid-am": { startDate: "2027-09-11", endDate: "2027-09-16", course: "Country Club of Buffalo" },
@@ -50,7 +49,6 @@ export const NEXT_EDITIONS: Record<string, NextEdition> = {
   "junior/junior-jones-cup": { startDate: "2027-12-17", endDate: "2027-12-20", course: "Sea Island Golf Club (Seaside Course)" },
   "junior/junior-orange-bowl": { startDate: "2027-01-03", endDate: "2027-01-06", course: "Biltmore Golf Course" },
   "senior/society-of-seniors-spring-classic": { startDate: "2027-02-07", endDate: "2027-02-10", course: "Aileron Golf Club" },
-  "senior/gasparilla-invitational-senior-division": { startDate: "2027-02-18", endDate: "2027-02-20", course: "Palma Ceia Golf & Country Club" },
   "senior/jones-cup-senior-invitational": { startDate: "2027-03-01", endDate: "2027-03-04", course: "Sea Island Golf Club" },
   "senior/society-of-seniors-ed-tutwiler-four-ball": { startDate: "2027-03-14", endDate: "2027-03-17", course: "The Reserve Golf Club" },
   "senior/society-of-seniors-senior-masters": { startDate: "2027-04-08", endDate: "2027-04-10", course: "Indian Wells Golf Resort (Celebrity Course)" },
