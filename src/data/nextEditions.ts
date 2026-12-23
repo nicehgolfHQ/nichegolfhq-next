@@ -51,6 +51,7 @@ export const NEXT_EDITIONS: Record<string, NextEdition> = {
   "senior/society-of-seniors-spring-classic": { startDate: "2027-02-07", endDate: "2027-02-10", course: "Aileron Golf Club" },
   "senior/jones-cup-senior-invitational": { startDate: "2027-03-01", endDate: "2027-03-04", course: "Sea Island Golf Club" },
   "senior/society-of-seniors-ed-tutwiler-four-ball": { startDate: "2027-03-14", endDate: "2027-03-17", course: "The Reserve Golf Club" },
+  "senior/george-coleman-invitational-senior-division": { startDate: "2027-04-22", endDate: "2027-04-24" },
   "senior/society-of-seniors-senior-masters": { startDate: "2027-04-08", endDate: "2027-04-10", course: "Indian Wells Golf Resort (Celebrity Course)" },
   "senior/trans-mississippi-senior-championship": { startDate: "2027-05-10", endDate: "2027-05-13", course: "Old Waverly Club (Old Waverly Course)" },
   "senior/ra-senior-amateur": { startDate: "2027-07-08", endDate: "2027-07-10", course: "Blairgowrie" },
