@@ -1080,6 +1080,24 @@ export function listLiveJuniorTournaments(): JuniorMajorEvent[] {
   const notOver = (t: JuniorMajorEvent) => !t.endDate || t.endDate >= today;
   const live = JUNIOR_MAJOR_EVENTS_2026.filter((t) => t.liveStatus === "live" && notOver(t));
   if (live.length > 0) return live;
+  const underway = JUNIOR_MAJOR_EVENTS_2026.filter(
+    (t) => t.startDate && t.startDate <= today && notOver(t)
+  );
+  if (underway.length > 0) return underway.map((t) => ({ ...t, liveStatus: "live" as const }));
+
+  // Nothing is live: show the earliest event still ahead. Finished 2026 editions
+  // are marked "completed", but once promoted they carry their 2027 dates, so
+  // the pick is by date rather than by flag. A manual "next" flag only counts
+  // when no earlier event is scheduled.
+  const upcoming = JUNIOR_MAJOR_EVENTS_2026.filter(
+    (t) => t.startDate && t.startDate > today && notOver(t)
+  ).sort((a, b) => a.startDate!.localeCompare(b.startDate!));
+  if (upcoming.length > 0) {
+    const earliestStart = upcoming[0].startDate;
+    return upcoming
+      .filter((t) => t.startDate === earliestStart)
+      .map((t) => (t.liveStatus === "next" ? t : { ...t, liveStatus: "next" as const }));
+  }
   return JUNIOR_MAJOR_EVENTS_2026.filter((t) => t.liveStatus === "next" && notOver(t));
 }
 

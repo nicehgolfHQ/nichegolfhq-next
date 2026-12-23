@@ -51,10 +51,27 @@ export function getLiveMidAmTournament(): Tournament | undefined {
 // "next" event.
 const UP_NEXT_COMPANION_WINDOW_DAYS = 7;
 
+function displayedStart(t: Tournament): string | undefined {
+  return midAmUpcomingDisplay(t).startDate;
+}
+
 export function listLiveMidAmTournaments(): Tournament[] {
   const live = MIDAM_TOURNAMENTS.filter((t) => t.liveStatus === "live");
   if (live.length > 0) return live;
-  const next = MIDAM_TOURNAMENTS.find((t) => t.liveStatus === "next");
+  const flagged = MIDAM_TOURNAMENTS.find((t) => t.liveStatus === "next");
+  const today = new Date().toISOString().slice(0, 10);
+  // The earliest mid-am event still ahead, so a "next" flag left on a later
+  // event cannot skip an earlier one.
+  const earliest = MIDAM_TOURNAMENTS.filter(
+    (t) => t.startDate && t.startDate > today && !t.hideFromSchedule
+  ).sort((a, b) => a.startDate!.localeCompare(b.startDate!))[0];
+  const flaggedEnd = flagged ? (midAmUpcomingDisplay(flagged).endDate ?? displayedStart(flagged)) : undefined;
+  const flaggedCurrent = flagged && !(flaggedEnd && flaggedEnd < today) ? flagged : undefined;
+  const flaggedStart = flaggedCurrent ? midAmUpcomingDisplay(flaggedCurrent).startDate : undefined;
+  const next =
+    earliest && (!flaggedCurrent || !flaggedStart || flaggedStart > earliest.startDate!)
+      ? { ...earliest, liveStatus: "next" as const }
+      : flaggedCurrent;
   if (!next) return [];
   const presented = midAmUpcomingDisplay(next);
   if (!presented.startDate) return [presented];

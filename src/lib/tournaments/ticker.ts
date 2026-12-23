@@ -194,11 +194,19 @@ function midamCards(today: Date): TickerCard[] {
   const explicitLive = MIDAM_TOURNAMENTS.filter((t) => t.liveStatus === "live");
   if (explicitLive.length > 0) return explicitLive.map((t) => midamTickerCard(t, "live"));
 
+  const todayIso = today.toISOString().slice(0, 10);
   const events: ResolverEvent<Tournament>[] = MIDAM_TOURNAMENTS.map((t) => {
     const displayed = t.liveStatus === "next" ? midAmUpcomingDisplay(t) : t;
+    const end = displayed.endDate ?? displayed.startDate;
+    let liveStatus = t.liveStatus;
+    // A "next" flag on an event that has since finished does not hold the slot.
+    if (liveStatus === "next" && end && end < todayIso) liveStatus = "completed";
+    // Finished 2026 editions promoted to 2027 dates stay eligible by date.
+    if (liveStatus === "completed" && end && end >= todayIso) liveStatus = undefined;
+    if (t.hideFromSchedule && liveStatus !== "live") liveStatus = "completed";
     return {
       event: displayed,
-      liveStatus: t.liveStatus,
+      liveStatus,
       dateString: displayed.dates2026,
       startDate: displayed.startDate,
       endDate: displayed.endDate,
@@ -213,7 +221,14 @@ function juniorCard(today: Date): TickerCard | null {
   const events: ResolverEvent<JuniorMajorEvent>[] = JUNIOR_MAJOR_EVENTS_2026.map((e) => ({
     event: e,
     // Drop the manual override once endsOn passes so the next event takes over automatically.
-    liveStatus: e.endsOn && e.endsOn < todayIso ? undefined : e.liveStatus,
+    // A finished 2026 edition promoted to future 2027 dates is upcoming, not completed,
+    // so it stays eligible for the date-based "up next" pick.
+    liveStatus:
+      (e.endDate ?? e.startDate) && (e.endDate ?? e.startDate)! >= todayIso && e.liveStatus === "completed"
+        ? undefined
+        : e.endsOn && e.endsOn < todayIso
+          ? undefined
+          : e.liveStatus,
     dateString: e.dates2026 ?? e.month,
     startDate: e.startDate,
     endDate: e.endDate,
@@ -233,9 +248,18 @@ function juniorCard(today: Date): TickerCard | null {
 }
 
 function seniorCard(today: Date): TickerCard | null {
+  const todayIso = today.toISOString().slice(0, 10);
   const events: ResolverEvent<SeniorMajorEvent>[] = SENIOR_MAJOR_EVENTS_2026.map((e) => ({
     event: e,
-    liveStatus: e.liveStatus,
+    // Same rule as the senior home widget: future events stay eligible even
+    // when a finished 2026 edition marked them "completed".
+    liveStatus: (() => {
+      const end = e.endDate ?? e.startDate;
+      if (e.hideFromSchedule && e.liveStatus !== "live") return "completed" as const;
+      if (e.liveStatus === "next" && end && end < todayIso) return "completed" as const;
+      if (e.liveStatus === "completed" && end && end >= todayIso) return undefined;
+      return e.liveStatus;
+    })(),
     dateString: e.dates2026 ?? e.month,
     startDate: e.startDate,
     endDate: e.endDate,

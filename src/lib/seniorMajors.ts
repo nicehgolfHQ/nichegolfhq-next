@@ -1783,13 +1783,15 @@ export function listLiveSeniorTournaments(): SeniorMajorEvent[] {
   );
   if (dateLive.length > 0) return dateLive.map((t) => ({ ...t, liveStatus: "live" as const }));
 
-  const explicitNext = SENIOR_MAJOR_EVENTS_2026.filter((t) => t.liveStatus === "next");
-  if (explicitNext.length > 0) return explicitNext;
-
+  // Pick by date so the earliest event still ahead is always shown. Finished
+  // 2026 editions promoted to 2027 dates are marked "completed" but are
+  // upcoming, and a manual "next" flag on a later event does not skip them.
   const upcoming = SENIOR_MAJOR_EVENTS_2026
-    .filter((t) => t.startDate && t.startDate > today && t.liveStatus !== "completed")
+    .filter((t) => t.startDate && t.startDate > today && !t.hideFromSchedule)
     .sort((a, b) => a.startDate!.localeCompare(b.startDate!));
-  if (upcoming.length === 0) return [];
+  if (upcoming.length === 0) {
+    return SENIOR_MAJOR_EVENTS_2026.filter((t) => t.liveStatus === "next" && !t.startDate);
+  }
 
   const earliestStart = upcoming[0].startDate;
   return upcoming
