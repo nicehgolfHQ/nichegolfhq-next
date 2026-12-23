@@ -44,6 +44,7 @@ const SENIOR_MAJOR_EVENTS_2026_STORED: SeniorMajorEvent[] = [
   {
     slug: "society-of-seniors-spring-classic",
     name: "Society of Seniors: Spring Classic",
+    liveStatus: "next",
     tournamentWebsite: "https://www.societyofseniors.com/",
     logo: "/brand/society-of-seniors.jpg",
     month: "February 2026",
@@ -1369,8 +1370,6 @@ const SENIOR_MAJOR_EVENTS_2026_STORED: SeniorMajorEvent[] = [
     coursePar: 72,
     courseYardage: 7373,
     courseDesigner: "Lester George",
-    tournamentWebsite: "https://www.amateurgolfinfo.com/events/mens/the-giles-invitational---senior-694/1092",
-    tournamentWebsiteLabel: "Data Source",
     golfGeniusUrl: "https://www.golfgenius.com/pages/11897323631677564724",
     golfGeniusUrlLabel: "2026 Results",
     overview: "The Giles Invitational runs a senior division alongside its mid-amateur field at Kinloch Golf Club, honoring amateur legend Vinny Giles on the course he co-designed with Lester George. The event has quickly built a reputation as one of the more competitive new stops on the calendar since its 2025 debut.",

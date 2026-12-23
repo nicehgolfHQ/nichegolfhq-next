@@ -160,7 +160,7 @@ End preview and recap articles with: `"midamgolfHQ will be tracking the action a
 
 ## Player identification (read carefully — wrong-player attributions are an emergency)
 
-- **Nate Smith**: There are two competitive amateurs named Nate Smith. The four-time U.S. Mid-Amateur champion is NOT typically the one in the fields we cover. NEVER ascribe USGA championship wins to a Nate Smith without verifying via amateurgolfinfo.com. The user has flagged this once already.
+- **Nate Smith**: There are two competitive amateurs named Nate Smith. The four-time U.S. Mid-Amateur champion is NOT typically the one in the fields we cover. NEVER ascribe USGA championship wins to a Nate Smith without verifying which Nate Smith it is. The user has flagged this once already.
 - **Snedekers**: Brandt Snedeker is the PGA Tour pro. Haymes Snedeker is the brother and a competitive mid-am who hosts the Snedeker Memorial. They are different people. When writing about Haymes, do not mention Brandt unless the user explicitly asks.
 - **Clemens**: Kacy Clemens is a former University of Texas Baseball player who plays serious mid-am golf. Roger Clemens is his father. DO NOT mention Roger in editorial copy unless the user explicitly asks.
 
@@ -169,15 +169,15 @@ End preview and recap articles with: `"midamgolfHQ will be tracking the action a
 ## Sources and research
 
 ### Player rankings
-- **Use**: https://www.amateurgolfinfo.com/rankings/mens (apply the Level filter for Mid-Am or Senior)
-- Individual player pages: `https://www.amateurgolfinfo.com/rankings/mens/{first-last}-{id}`
+- **Do NOT use** amateurgolfinfo.com. Our access was stopped, and its rankings have been removed from the site.
+- The World Amateur Golf Ranking (WAGR) may be cited when the source gives it.
 - **Do NOT use** amateurgolf.com — different site, the user has explicitly redirected away from it.
 
 ### Live scoring / round results
 Each tournament has a `golfGeniusUrl` pointing to its Golf Genius page. Pull leaderboards and round-by-round scores from there. Verify the round-of-the-day, leader, and ties before writing — do not assume.
 
 ### Tournament context
-Use the tournament's own page, USGA records, and the player's amateurgolfinfo profile. When citing rankings or stats, name the source ("ranked 12th among mid-amateurs in the world on amateurgolfinfo.com"). Don't make up numbers.
+Use the tournament's own page and USGA records. Do not use amateurgolfinfo.com. When citing rankings or stats, name the source. Don't make up numbers.
 
 ---
 
@@ -186,7 +186,7 @@ Use the tournament's own page, USGA records, and the player's amateurgolfinfo pr
 ### "Write a preview for [event]"
 1. Find the event in `src/data/tournaments/midam.ts` (or junior/senior file). Note `slug`, `course`, `location`, `dates2026`, `golfGeniusUrl`.
 2. Pull the player field from the user's message OR from the tournament hub page if available.
-3. Cross-reference against amateurgolfinfo.com Mid-Am (or Senior) rankings. Search top players individually if needed.
+3. Do not use amateurgolfinfo.com rankings.
 4. Draft 3 paragraphs (event setup → top contenders with rankings → dark horses + storylines + sign-off).
 5. Include a markdown link in paragraph 1 to the tournament hub for live scoring.
 6. **Show the draft to the user. Wait for approval.**
@@ -263,7 +263,7 @@ If the user asks why articles aren't appearing in Google News, point at those ma
 - Never make a "pick to win" claim unless the user explicitly asks for one.
 - Never reference course architects in editorial copy.
 - Never confuse Brandt Snedeker (PGA pro) with Haymes Snedeker (mid-am host of Snedeker Memorial).
-- Never use amateurgolf.com as a source. Use amateurgolfinfo.com.
+- Never use amateurgolf.com as a source. Do not use amateurgolfinfo.com either; our access was stopped.
 - Never reference Roger Clemens when writing about Kacy Clemens.
 - Never claim a player has won the U.S. Mid-Amateur unless verified via a primary source.
 - Never push code that smashes a line break (it'll break Vercel build). Re-read the diff before committing.

@@ -106,9 +106,7 @@ export default function AboutPage() {
             <p className="mt-4 text-base leading-7 text-white/80">
               Where possible, we source information directly from tournament
               websites, official social media accounts, and live scoring
-              platforms like Golf Genius. For player rankings and historical
-              data, we cite established ranking services including
-              amateurgolfinfo.com.
+              platforms like Golf Genius.
             </p>
 
             <p className="mt-4 text-base leading-7 text-white/80">
@@ -146,7 +144,7 @@ export default function AboutPage() {
               Sources
             </h3>
             <p className="mt-2 text-base leading-7 text-white/80">
-              Scores, fields, and dates come from the tournament, its association (including the USGA and AJGA), or live scoring. Rankings are cited from amateurgolfinfo.com. A daily brief item is a summary of the linked source, not a rewrite presented as an original report.
+              Scores, fields, and dates come from the tournament, its association (including the USGA and AJGA), or live scoring. A daily brief item is a summary of the linked source, not a rewrite presented as an original report.
             </p>
 
             <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-white/80">

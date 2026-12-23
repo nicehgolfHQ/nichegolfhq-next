@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/SiteShell";
 import { IssueCard } from "@/components/IssueCard";
 import { BeehiivEmbed } from "@/components/BeehiivEmbed";
-import { AmateurRankings } from "@/components/AmateurRankings";
 import { FEEDS, getFeedBySlug } from "@/lib/feeds";
 import { fetchFeedItems } from "@/lib/rss";
 import { listMidAmTournaments, listMidAmArticles, listLiveMidAmTournaments } from "@/lib/tournaments/midam";
@@ -448,15 +447,6 @@ export default async function NewsletterPage({
             </div>
           </div>
         </section>
-
-        {/* -- Rankings -- */}
-        {(feed.slug === "midamgolfhq" || feed.slug === "juniorgolfhq" || feed.slug === "seniorgolfhq") ? (
-          <section className="px-5 pb-16">
-            <div className="mx-auto max-w-4xl">
-              <AmateurRankings brand={feed.slug as "midamgolfhq" | "juniorgolfhq" | "seniorgolfhq"} />
-            </div>
-          </section>
-        ) : null}
 
         {/* -- Socials -- */}
         {(feed.slug === "midamgolfhq" ||
