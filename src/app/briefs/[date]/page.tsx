@@ -202,8 +202,6 @@ export default async function BriefPage({
                     ) : null}
                   </div>
 
-                  {/* optional small art tile */}
-                  <div className="hidden h-24 w-24 shrink-0 rounded-2xl border border-zinc-200 bg-gradient-to-br from-white to-zinc-100 sm:block" />
                 </div>
               </article>
             );
