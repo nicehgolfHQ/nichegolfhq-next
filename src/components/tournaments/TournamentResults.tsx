@@ -43,7 +43,7 @@ export function TournamentResults({ tournament }: { tournament: Tournament }) {
               </tr>
             ) : (
               rows.map((r, idx) => (
-                <tr key={r.year} className={idx % 2 === 0 ? "bg-zinc-50" : "bg-white"}>
+                <tr key={`${r.year}-${idx}`} className={idx % 2 === 0 ? "bg-zinc-50" : "bg-white"}>
                   <td className="px-3 py-3 font-medium text-zinc-900">
                     {r.resultsUrl ? (
                       <a
