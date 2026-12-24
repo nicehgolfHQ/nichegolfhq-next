@@ -195,6 +195,7 @@ export const HUB_BATCH_16: Array<{ channel: HubChannel; slug: string }> = [
   { channel: "midam", slug: "john-t-lupton-memorial" },
   { channel: "senior", slug: "john-t-lupton-memorial-senior-division" },
   { channel: "midam", slug: "the-braemar" },
+  { channel: "midam", slug: "george-coleman-invitational" },
 ];
 
 const EWING_DEDICATED: Array<{ channel: HubChannel; slug: string }> = [
