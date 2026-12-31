@@ -196,6 +196,8 @@ export const HUB_BATCH_16: Array<{ channel: HubChannel; slug: string }> = [
   { channel: "senior", slug: "john-t-lupton-memorial-senior-division" },
   { channel: "midam", slug: "the-braemar" },
   { channel: "midam", slug: "george-coleman-invitational" },
+  { channel: "senior", slug: "golfweek-player-of-the-year-classic" },
+  { channel: "senior", slug: "society-of-seniors-jack-hesler" },
 ];
 
 const EWING_DEDICATED: Array<{ channel: HubChannel; slug: string }> = [
